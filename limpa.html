@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fotos repetidas | Desburla</title><meta name="description" content="Uma automação do Claude Code que encontra fotos repetidas sem apagar nada.">
+<link rel="icon" href="logo.png"><link rel="stylesheet" href="style.css"></head>
+<body><header class="topo"><a class="marca" href="index.html"><img src="logo.png" alt=""> Desburla</a>
+<nav><a href="index.html#burlas">Burlas</a><a href="vpn.html">VPN</a><a href="kit.html">Kit grátis</a><a href="ferramentas.html">Ferramentas</a><a href="sobre.html">Sobre</a></nav></header>
+<main><p class="etq">Guia grátis · Comentaste LIMPA</p>
+<h1>Fotos repetidas: uma automação que as encontra (e não apaga nada sozinha)</h1>
+<p><b>O que se passa:</b> a mesma foto fica guardada várias vezes: a do WhatsApp, a da câmara, a que copiaste para "Fotos antigas", a captura que tiraste duas vezes. Com nomes diferentes, nunca dás conta. E se fazes cópia para a nuvem, estás a ocupar (e às vezes a pagar) espaço com cópias.</p>
+
+<div class="caixa"><h2>1. A automação do Claude Code</h2>
+<p>Pedi isto ao Claude Code:</p>
+<p class="nao"><i>"Cria uma automação que encontra as fotos repetidas, mesmo com nomes diferentes, sem apagar nada."</i></p>
+<ul class="fazer">
+<li><a href="ver-repetidos.ps1" download>Descarrega o script</a> (é texto: abre-o e lê-o antes de usar).</li>
+<li>Corre (Windows): <code>powershell -ExecutionPolicy Bypass -File ver-repetidos.ps1 -Pasta "C:\Users\eu\Pictures"</code></li>
+<li>Recebes a lista: cada foto repetida, onde estão as cópias e quanto espaço ocupam no total.</li>
+<li>Compara o <b>conteúdo</b> de cada ficheiro (impressão digital SHA-256), não o nome: só aparecem cópias exatas.</li>
+<li>Se quiseres, junta <code>-Mover</code> no fim: as cópias passam para uma pasta <code>_repetidos</code> e fica sempre o original mais antigo. Revês a pasta e apagas tu.</li>
+<li><b>Corre no teu computador:</b> não envia fotos para lado nenhum, não pede login, não apaga nada.</li></ul></div>
+
+<div class="caixa"><h2>2. Antes de apagar</h2>
+<ul class="fazer">
+<li>Abre a pasta <code>_repetidos</code> e confirma algumas fotos antes de a apagares.</li>
+<li>Se usas sincronização com a nuvem, apagar no PC pode apagar também lá: é isso que liberta espaço, mas confirma primeiro.</li>
+<li>Fotos parecidas (tiradas em sequência) não são cópias exatas: o script não lhes toca.</li></ul></div>
+
+<div class="caixa"><h2>3. Sem computador</h2>
+<ul class="fazer">
+<li>iPhone: Fotos → Utilitários → <b>Duplicados</b> (em versões recentes do iOS).</li>
+<li>No WhatsApp: Definições → Armazenamento e dados → Gerir armazenamento, para ver o que ocupa mais.</li>
+<li>Desliga a gravação automática de fotos do WhatsApp na galeria se não precisas dela.</li></ul></div>
+</main>
+<footer><p><a href="https://www.instagram.com/desburla">Instagram</a> · <a href="https://www.tiktok.com/@viperhack.pt">TikTok</a> · <a href="https://www.youtube.com/@desburla">YouTube</a> · <a href="privacidade.html">Privacidade e afiliados</a></p>
+<p class="peq">Informação para te protegeres, não é aconselhamento jurídico nem financeiro. Em caso de burla: contacta logo o teu banco e apresenta queixa na PSP, GNR ou PJ.</p></footer>
+<script src="leitura.js" defer></script>
+</body></html>

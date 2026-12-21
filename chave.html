@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chaves esquecidas no código | Desburla</title><meta name="description" content="Uma automação do Claude Code que encontra chaves e passwords no código antes de o publicares.">
+<link rel="icon" href="logo.png"><link rel="stylesheet" href="style.css"></head>
+<body><header class="topo"><a class="marca" href="index.html"><img src="logo.png" alt=""> Desburla</a>
+<nav><a href="index.html#burlas">Burlas</a><a href="vpn.html">VPN</a><a href="kit.html">Kit grátis</a><a href="ferramentas.html">Ferramentas</a><a href="sobre.html">Sobre</a></nav></header>
+<main><p class="etq">Guia grátis · Comentaste CHAVE</p>
+<h1>Chaves e passwords esquecidas no código: uma automação que as encontra antes de publicares</h1>
+<p><b>O que se passa:</b> quando fazes uma app ou um site (com IA ou sem ela), é fácil deixar uma chave de API, um token ou uma password escritos no código. Se o projeto vai para o GitHub ou para um site público, essa chave fica à vista. Segundo o relatório <i>State of Secrets Sprawl 2026</i> da GitGuardian, apareceram mais de 28 milhões de segredos novos em commits públicos do GitHub só em 2025. Quem encontra uma chave pode usá-la, e a fatura do serviço vem para ti.</p>
+
+<div class="caixa"><h2>1. A automação do Claude Code</h2>
+<p>Pedi isto ao Claude Code:</p>
+<p class="nao"><i>"Cria uma automação que procura chaves e passwords no meu código antes de o publicar, sem alterar nada."</i></p>
+<ul class="fazer">
+<li><a href="ver-segredos.ps1" download>Descarrega o script</a> (é texto: abre-o e lê-o antes de usar).</li>
+<li>Corre (Windows): <code>powershell -ExecutionPolicy Bypass -File ver-segredos.ps1 -Pasta "C:\Users\eu\o-meu-projeto"</code></li>
+<li>Procura chaves de IA (sk-…), AWS, Google/Firebase, GitHub, Stripe, Slack, chaves privadas e passwords escritas no código.</li>
+<li>Mostra o ficheiro e a linha de cada uma, com o valor <b>tapado</b> (só os primeiros 4 caracteres).</li>
+<li>Avisa se tens um ficheiro <code>.env</code> que não está no <code>.gitignore</code> (ia para o GitHub com o resto).</li>
+<li><b>Corre no teu computador:</b> não envia o código para lado nenhum e não altera nada. Pode dar alarmes falsos (exemplos, testes): confirma cada um.</li></ul></div>
+
+<div class="caixa"><h2>2. Encontraste uma chave? Faz isto</h2>
+<ul class="fazer">
+<li>Tira-a do código e põe-na num ficheiro <code>.env</code>, e junta <code>.env</code> ao <code>.gitignore</code>.</li>
+<li><b>Se já foi publicada, apagar o ficheiro não chega:</b> fica no histórico do Git. Vai ao site do serviço, cancela (revoga) essa chave e cria outra.</li>
+<li>Põe limites de gastos e alertas de faturação nos serviços pagos (IA, cloud).</li>
+<li>Se usas o GitHub, ativa a proteção de segredos (secret scanning / push protection) nas definições do repositório.</li></ul></div>
+
+<div class="caixa"><h2>3. Se a app foi feita com IA</h2>
+<ul class="fazer">
+<li>Chaves "secretas" (service_role, sk_live, chaves de IA) nunca vão para o código que corre no browser do visitante.</li>
+<li>Pede ao Claude Code para rever o projeto: "há chaves ou passwords no código que vai ser publicado?"</li></ul></div>
+</main>
+<footer><p><a href="https://www.instagram.com/desburla">Instagram</a> · <a href="https://www.tiktok.com/@viperhack.pt">TikTok</a> · <a href="https://www.youtube.com/@desburla">YouTube</a> · <a href="privacidade.html">Privacidade e afiliados</a></p>
+<p class="peq">Informação para te protegeres, não é aconselhamento jurídico nem financeiro. Em caso de burla: contacta logo o teu banco e apresenta queixa na PSP, GNR ou PJ.</p></footer>
+<script src="leitura.js" defer></script>
+</body></html>

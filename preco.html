@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Descontos falsos | Desburla</title><meta name="description" content="Uma automação do Claude Code que vigia preços e apanha descontos falsos.">
+<link rel="icon" href="logo.png"><link rel="stylesheet" href="style.css"></head>
+<body><header class="topo"><a class="marca" href="index.html"><img src="logo.png" alt=""> Desburla</a>
+<nav><a href="index.html#burlas">Burlas</a><a href="vpn.html">VPN</a><a href="kit.html">Kit grátis</a><a href="ferramentas.html">Ferramentas</a><a href="sobre.html">Sobre</a></nav></header>
+<main><p class="etq">Guia grátis · Comentaste PREÇO</p>
+<h1>Esse desconto é verdadeiro? Uma automação que vigia preços enquanto dormes</h1>
+<p><b>O que se passa:</b> antes de uma promoção, há preços que sobem uns dias e depois "descem" com um -40% bem grande. O desconto é real no papel, mas o produto já esteve mais barato. Sem histórico de preços, não dás conta.</p>
+
+<div class="caixa"><h2>1. A automação do Claude Code</h2>
+<p>Pedi isto ao Claude Code:</p>
+<p class="nao"><i>"Cria uma automação que guarda o preço dos produtos todos os dias e me avisa quando baixam, ou quando o desconto é falso."</i></p>
+<ul class="fazer">
+<li><a href="vigiar-precos.ps1" download>Descarrega o script</a> (é texto: abre-o e lê-o antes de usar).</li>
+<li>Cria um ficheiro <code>produtos.txt</code> com um link de produto por linha. Se quiseres, junta o preço que queres pagar: <code>https://loja.../produto | 59,99</code></li>
+<li>Corre: <code>powershell -ExecutionPolicy Bypass -File vigiar-precos.ps1 -Lista produtos.txt</code></li>
+<li>Recebes, por produto: o preço de hoje, o mais barato dos últimos 30 dias e o aviso <b>"desconto falso"</b> ou <b>"baixou do teu alvo"</b>.</li>
+<li>Para correr sozinho todos os dias às 9h (Windows): <code>schtasks /create /tn "Vigiar precos" /sc daily /st 09:00 /tr "powershell -ExecutionPolicy Bypass -File C:\caminho\vigiar-precos.ps1 -Lista C:\caminho\produtos.txt"</code></li>
+<li><b>Corre no teu computador:</b> só lê a página pública do produto. Não compra nada, não faz login, não guarda dados teus. O histórico fica num ficheiro ao lado da lista.</li>
+<li>Algumas lojas escondem o preço da página ou bloqueiam leituras automáticas: nesse caso o script diz "não encontrei o preço" e passa ao seguinte.</li></ul></div>
+
+<div class="caixa"><h2>2. O que diz a lei (UE)</h2>
+<ul class="fazer">
+<li>Quando uma loja anuncia uma redução, o preço "antes" tem de ser <b>o mais baixo que praticou nos 30 dias anteriores</b> (Diretiva (UE) 2019/2161, que alterou a Diretiva 98/6/CE).</li>
+<li>Se o "antes" não bate certo, guarda prints com a data e reclama no <b>Livro de Reclamações</b> (em papel na loja ou eletrónico, em livroreclamacoes.pt).</li></ul></div>
+
+<div class="caixa"><h2>3. Sem computador</h2>
+<ul class="fazer">
+<li>Antes de comprar, tira um print do preço uns dias antes da promoção e compara.</li>
+<li>Muitas lojas mostram "preço mais baixo dos últimos 30 dias" junto ao desconto: lê essa linha, não só a percentagem.</li>
+<li>Desconfia de contadores "acaba em 10 minutos": servem para não teres tempo de comparar.</li></ul></div>
+</main>
+<footer><p><a href="https://www.instagram.com/desburla">Instagram</a> · <a href="https://www.tiktok.com/@viperhack.pt">TikTok</a> · <a href="https://www.youtube.com/@desburla">YouTube</a> · <a href="privacidade.html">Privacidade e afiliados</a></p>
+<p class="peq">Informação para te protegeres, não é aconselhamento jurídico nem financeiro. Em caso de burla: contacta logo o teu banco e apresenta queixa na PSP, GNR ou PJ.</p></footer>
+<script src="leitura.js" defer></script>
+</body></html>
