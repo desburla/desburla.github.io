@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-PT"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Desburla | Segurança digital sem rodeios</title>
+<meta name="description" content="Burlas e ataques explicados para te protegeres. Guias e ferramentas grátis.">
+<link rel="icon" href="../logo.png">
+<meta name="robots" content="noindex">
+<style>
+:root{--v:#ff2a2a;--v2:#ff5a3c;--t:#f2f2f2;--c:#8a8a8a;--f:#050505}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--f);color:var(--t);font-family:"Segoe UI",Inter,system-ui,sans-serif;overflow-x:hidden}
+@media (hover:hover){body,a,button{cursor:none}}
+a{color:inherit;text-decoration:none}
+#chuva{position:fixed;inset:0;z-index:0;opacity:.9;-webkit-mask:linear-gradient(#000 0,#000 45%,transparent 75%);mask:linear-gradient(#000 0,#000 45%,transparent 75%)}
+#dunas{position:fixed;left:0;right:0;bottom:0;height:70vh;z-index:1;pointer-events:none}
+.brilho{position:fixed;left:-10%;right:-10%;bottom:-18vh;height:40vh;z-index:2;pointer-events:none;
+ background:radial-gradient(ellipse at 50% 60%,rgba(255,42,42,.55),rgba(255,42,42,.12) 40%,transparent 70%);filter:blur(10px);animation:pulsa 6s ease-in-out infinite}
+@keyframes pulsa{50%{opacity:.6}}
+.nevoa{position:fixed;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse at 50% 40%,rgba(5,5,5,.55),transparent 60%)}
+header{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:18px 4vw;
+ backdrop-filter:blur(8px);background:linear-gradient(rgba(5,5,5,.8),rgba(5,5,5,0))}
+.marca{display:flex;gap:10px;align-items:center;font-weight:800;letter-spacing:.08em;font-size:14px}
+.marca img{width:28px;height:28px}
+nav{display:flex;gap:28px;font-size:13px;color:var(--c)}
+nav a{position:relative;transition:color .3s}
+nav a:hover{color:var(--t)}
+nav a::after{content:"";position:absolute;left:0;bottom:-4px;height:1px;width:0;background:var(--v);transition:width .3s}
+nav a:hover::after{width:100%}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:999px;font-weight:700;font-size:14px;letter-spacing:.02em;transition:background .3s,color .3s,box-shadow .3s;will-change:transform}
+.btn.p{background:var(--v);color:#fff;box-shadow:0 0 30px rgba(255,42,42,.35)}
+.btn.p:hover{box-shadow:0 0 50px rgba(255,42,42,.7)}
+.btn.s{border:1px solid rgba(255,255,255,.25)}
+.btn.s:hover{background:#fff;color:#000}
+main{position:relative;z-index:10}
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 6vw}
+.linha{width:60px;height:1px;background:var(--v);margin-bottom:26px;transform:scaleX(0);animation:abre 1s .2s forwards}
+@keyframes abre{to{transform:scaleX(1)}}
+.etq{font-size:12px;letter-spacing:.35em;color:var(--v);text-transform:uppercase;margin-bottom:22px}
+h1{font-size:clamp(40px,7.5vw,108px);font-weight:300;line-height:1.02;letter-spacing:-.03em}
+h1 b{font-weight:700}
+h1 .l{display:inline-block;opacity:0;transform:translateY(.5em) rotate(4deg);filter:blur(8px);animation:letra .8s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes letra{to{opacity:1;transform:none;filter:none}}
+.sub{max-width:560px;color:var(--c);font-size:17px;line-height:1.6;margin:28px 0 40px;opacity:0;animation:sobe 1s 1.4s forwards}
+.acoes{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;opacity:0;animation:sobe 1s 1.7s forwards}
+@keyframes sobe{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.numeros{position:absolute;bottom:6vh;left:4vw;right:4vw;display:flex;justify-content:space-between;align-items:flex-end;font-size:12px;color:var(--c);opacity:0;animation:sobe 1s 2s forwards}
+.numeros b{display:block;font-size:30px;color:var(--t);font-weight:300;font-variant-numeric:tabular-nums}
+.rolar{writing-mode:vertical-rl;letter-spacing:.3em;font-size:10px;text-transform:uppercase}
+section{padding:16vh 6vw;max-width:1280px;margin:auto}
+.tit{font-size:clamp(30px,4.5vw,60px);font-weight:300;letter-spacing:-.02em;margin-bottom:50px}
+.tit b{font-weight:700;color:var(--v)}
+.grelha{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.cartao{position:relative;padding:30px;border-radius:18px;background:rgba(18,18,18,.65);border:1px solid rgba(255,255,255,.08);backdrop-filter:blur(10px);overflow:hidden;transition:border-color .4s,transform .4s;min-height:210px;display:flex;flex-direction:column;justify-content:space-between}
+.cartao::before{content:"";position:absolute;inset:0;background:radial-gradient(400px circle at var(--mx,50%) var(--my,50%),rgba(255,42,42,.18),transparent 45%);opacity:0;transition:opacity .4s}
+.cartao:hover{border-color:rgba(255,42,42,.5)}
+.cartao:hover::before{opacity:1}
+.cartao .n{font-size:11px;letter-spacing:.25em;color:var(--v);text-transform:uppercase}
+.cartao h3{font-size:19px;font-weight:600;line-height:1.35;margin:16px 0}
+.cartao .ir{font-size:13px;color:var(--c);display:flex;justify-content:space-between}
+.cartao:hover .ir{color:var(--t)}
+.rev{opacity:0;transform:translateY(60px);transition:opacity 1s,transform 1s cubic-bezier(.2,.7,.2,1)}
+.rev.vis{opacity:1;transform:none}
+.kit{display:grid;grid-template-columns:1.1fr 1fr;gap:6vw;align-items:center}
+.kit p{color:var(--c);font-size:17px;line-height:1.7;margin:20px 0 34px}
+.lista li{list-style:none;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.08);display:flex;gap:18px;font-size:16px}
+.lista li span{color:var(--v);font-variant-numeric:tabular-nums}
+.faixa{overflow:hidden;white-space:nowrap;border-top:1px solid rgba(255,255,255,.08);border-bottom:1px solid rgba(255,255,255,.08);padding:22px 0;position:relative;z-index:10;background:rgba(5,5,5,.5)}
+.faixa div{display:inline-block;animation:corre 30s linear infinite;font-size:clamp(22px,3vw,40px);font-weight:300;color:#3a3a3a}
+.faixa i{font-style:normal;color:var(--v);margin:0 30px}
+@keyframes corre{to{transform:translateX(-50%)}}
+footer{position:relative;z-index:10;padding:60px 6vw;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--c);font-size:13px;border-top:1px solid rgba(255,255,255,.06);background:#050505}
+footer a:hover{color:var(--t)}
+/* cursor */
+.cur,.cur2{position:fixed;top:0;left:0;z-index:100;pointer-events:none;border-radius:50%;transform:translate(-50%,-50%)}
+.cur{width:8px;height:8px;background:var(--v)}
+.cur2{width:38px;height:38px;border:1px solid rgba(255,255,255,.5);transition:width .3s,height .3s,background .3s,border-color .3s;mix-blend-mode:difference}
+.cur2.g{width:80px;height:80px;background:#fff;border-color:#fff}
+@media (hover:none){.cur,.cur2{display:none}}
+@media (max-width:760px){nav{display:none}.kit{grid-template-columns:1fr}.numeros .rolar{display:none}section{padding:12vh 6vw}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}h1 .l,.sub,.acoes,.numeros,.rev{opacity:1;transform:none;filter:none}}
+</style></head>
+<body>
+<canvas id="chuva"></canvas><canvas id="dunas"></canvas><div class="brilho"></div><div class="nevoa"></div>
+<div class="cur"></div><div class="cur2"></div>
+
+<header>
+ <a class="marca" href="../index.html"><img src="../logo.png" alt="">DESBURLA</a>
+ <nav><a href="#burlas">Burlas</a><a href="#kit">Kit grátis</a><a href="../ferramentas.html">Ferramentas</a><a href="../sobre.html">Sobre</a></nav>
+ <a class="btn s mag" href="https://www.instagram.com/desburla">Seguir</a>
+</header>
+
+<main>
+ <div class="hero">
+  <div class="linha"></div>
+  <div class="etq">Segurança digital · Portugal</div>
+  <h1 id="titulo" data-t="Protegido antes|de seres *burlado*."></h1>
+  <p class="sub">Explicamos como funcionam as burlas e os ataques que te chegam ao telemóvel, e o que fazes para nunca caíres. Sem rodeios, sem medo, com fontes.</p>
+  <div class="acoes"><a class="btn p mag" href="#kit">Kit anti-burla grátis →</a><a class="btn s mag" href="#burlas">Ver as burlas desta semana</a></div>
+  <div class="numeros">
+   <div><b data-conta="47">0</b>burlas explicadas</div>
+   <div class="rolar">rolar ↓</div>
+   <div style="text-align:right"><b data-conta="100">0</b>% grátis</div>
+  </div>
+ </div>
+
+ <div class="faixa"><div>SMS falso<i>✕</i>MB WAY<i>✕</i>Chamada do "banco"<i>✕</i>Wi-Fi falso<i>✕</i>Cartões-oferta<i>✕</i>Falso comprador<i>✕</i>SMS falso<i>✕</i>MB WAY<i>✕</i>Chamada do "banco"<i>✕</i>Wi-Fi falso<i>✕</i>Cartões-oferta<i>✕</i>Falso comprador<i>✕</i></div></div>
+
+ <section id="burlas">
+  <h2 class="tit rev">As burlas <b>desta semana</b>.</h2>
+  <div class="grelha">
+   <a class="cartao rev" href="../burlas/golpe-77.html"><span class="n">#77 · 20 dez</span><h3>Falso chefe pede cartões-oferta para o Natal da equipa</h3><span class="ir">Ler como te proteges <span>→</span></span></a>
+   <a class="cartao rev" href="../burlas/golpe-78.html"><span class="n">#78 · 19 dez</span><h3>Falsa campanha solidária de Natal por MB WAY</h3><span class="ir">Ler como te proteges <span>→</span></span></a>
+   <a class="cartao rev" href="../burlas/golpe-76.html"><span class="n">#76 · 17 dez</span><h3>SMS falso do "reembolso de impostos"</h3><span class="ir">Ler como te proteges <span>→</span></span></a>
+   <a class="cartao rev" href="../burlas/golpe-75.html"><span class="n">#75 · 16 dez</span><h3>Falso comprador: "já paguei, confirma aqui"</h3><span class="ir">Ler como te proteges <span>→</span></span></a>
+   <a class="cartao rev" href="../burlas/golpe-74.html"><span class="n">#74 · 15 dez</span><h3>Chamada falsa do "banco" a pedir o código</h3><span class="ir">Ler como te proteges <span>→</span></span></a>
+   <a class="cartao rev" href="../burlas/golpe-72.html"><span class="n">#72 · 12 dez</span><h3>MB WAY: "mandei-te dinheiro por engano"</h3><span class="ir">Ler como te proteges <span>→</span></span></a>
+  </div>
+ </section>
+
+ <section id="kit" class="kit">
+  <div class="rev">
+   <h2 class="tit" style="margin-bottom:0">O kit que te <b>defende</b> em 10 minutos.</h2>
+   <p>7 pedidos prontos para a IA verificar mensagens suspeitas, programas grátis, livros e o que fazer, por ordem, se já caíste numa burla.</p>
+   <a class="btn p mag" href="../kit.html">Abrir o kit grátis →</a>
+  </div>
+  <ul class="lista rev">
+   <li><span>01</span>Verifica um SMS ou e-mail com a IA</li>
+   <li><span>02</span>Vê se os teus dados foram roubados</li>
+   <li><span>03</span>Wi-Fi público sem riscos</li>
+   <li><span>04</span>Passwords que ninguém adivinha</li>
+   <li><span>05</span>Caíste? O que fazer, por ordem</li>
+  </ul>
+ </section>
+</main>
+
+<footer>
+ <div>© Desburla · Informação para te protegeres, não é aconselhamento jurídico nem financeiro.</div>
+ <div><a href="https://www.instagram.com/desburla">Instagram</a> · <a href="https://www.tiktok.com/@viperhack.pt">TikTok</a> · <a href="https://www.youtube.com/@desburla">YouTube</a> · <a href="../privacidade.html">Privacidade</a></div>
+</footer>
+
+<script>
+// título letra a letra
+(()=>{const h=document.getElementById('titulo');let d=.3;h.innerHTML=h.dataset.t.split('|').map(lin=>{let neg=false;return [...lin].map(c=>{if(c==='*'){neg=!neg;return''}if(c===' ')return' ';d+=.035;const s=`<span class="l" style="animation-delay:${d.toFixed(2)}s">${c}</span>`;return neg?`<b>${s}</b>`:s}).join('')}).join('<br>')})();
+
+// chuva de código
+(()=>{const c=document.getElementById('chuva'),x=c.getContext('2d');let w,h,col,y;const ch='01アイウエオカキクケコ#$%&@BURLA';
+function tam(){w=c.width=innerWidth;h=c.height=innerHeight;col=Math.floor(w/16);y=Array(col).fill(0).map(()=>Math.random()*-50)}tam();addEventListener('resize',tam);
+let t=0;(function f(){t++;if(t%2===0){x.fillStyle='rgba(5,5,5,.12)';x.fillRect(0,0,w,h);x.font='14px monospace';
+for(let i=0;i<col;i++){const v=y[i]*16;x.fillStyle=Math.random()<.03?'#ff4040':'rgba(170,225,235,.8)';x.fillText(ch[Math.floor(Math.random()*ch.length)],i*16,v);
+if(v>h*.55&&Math.random()>.97)y[i]=0;y[i]+=.9}}requestAnimationFrame(f)})()})();
+
+// dunas (malha 3D desenhada em canvas, sem bibliotecas)
+(()=>{const c=document.getElementById('dunas'),x=c.getContext('2d');let w,h;function tam(){w=c.width=innerWidth*devicePixelRatio;h=c.height=innerHeight*.7*devicePixelRatio}tam();addEventListener('resize',tam);
+let my=0;addEventListener('mousemove',e=>my=e.clientX/innerWidth-.5);
+function alt(u,v,t){return Math.sin(u*2.1+t*.15)*.5+Math.sin(u*4.7-v*1.3+t*.1)*.22+Math.sin(v*2.4+u*.8)*.35}
+(function f(T){const t=T/1000;x.clearRect(0,0,w,h);const linhas=34;
+for(let j=linhas;j>=0;j--){const z=j/linhas,esc=1/(.35+z*1.6),yb=h*(.45+(1-z)*.6);x.beginPath();
+for(let i=0;i<=200;i++){const u=i/200-.5;const xx=w/2+(u*w*5+my*80*(1-z))*esc;const yy=yb-alt(u*9+my*.3,z*4+t*.05,t)*h*.07*esc;i?x.lineTo(xx,yy):x.moveTo(xx,yy)}
+x.lineTo(w*2,h*2);x.lineTo(-w,h*2);x.closePath();const g=x.createLinearGradient(0,yb-h*.2,0,yb+h*.3);
+g.addColorStop(0,`rgba(${40+60*(1-z)|0},${18+8*(1-z)|0},${18+8*(1-z)|0},1)`);g.addColorStop(1,'#060606');x.fillStyle=g;x.fill();
+x.strokeStyle=`rgba(255,${60+80*z|0},${60+60*z|0},${.05+.25*(1-z)})`;x.lineWidth=devicePixelRatio;x.stroke()}
+requestAnimationFrame(f)})(0)})();
+
+// cursor com rasto + botões íman
+(()=>{if(matchMedia('(hover:none)').matches)return;const a=document.querySelector('.cur'),b=document.querySelector('.cur2');let mx=innerWidth/2,my=innerHeight/2,bx=mx,by=my;
+addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;a.style.transform=`translate(${mx-4}px,${my-4}px)`});
+(function f(){bx+=(mx-bx)*.15;by+=(my-by)*.15;b.style.transform=`translate(${bx-b.offsetWidth/2}px,${by-b.offsetHeight/2}px)`;requestAnimationFrame(f)})();
+document.querySelectorAll('a,button').forEach(el=>{el.addEventListener('mouseenter',()=>b.classList.add('g'));el.addEventListener('mouseleave',()=>b.classList.remove('g'))});
+document.querySelectorAll('.mag').forEach(el=>{el.addEventListener('mousemove',e=>{const r=el.getBoundingClientRect();el.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.3}px,${(e.clientY-r.top-r.height/2)*.4}px)`});
+el.addEventListener('mouseleave',()=>{el.style.transition='transform .5s cubic-bezier(.2,.7,.2,1)';el.style.transform='';setTimeout(()=>el.style.transition='',500)})});
+document.querySelectorAll('.cartao').forEach(el=>el.addEventListener('mousemove',e=>{const r=el.getBoundingClientRect();el.style.setProperty('--mx',e.clientX-r.left+'px');el.style.setProperty('--my',e.clientY-r.top+'px')}))})();
+
+// entrada ao fazer scroll + contadores
+(()=>{const io=new IntersectionObserver(es=>es.forEach((e,k)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('vis'),k*90);io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rev').forEach(el=>io.observe(el));
+setTimeout(()=>document.querySelectorAll('[data-conta]').forEach(el=>{const fim=+el.dataset.conta,t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/1600);el.textContent=Math.round(fim*(1-Math.pow(1-p,3)));p<1&&requestAnimationFrame(f)})(t0)}),2000)})();
+</script>
+<script src="../leitura.js" defer></script>
+</body></html>
